@@ -1,0 +1,18 @@
+  done: Logistic regression
+  done: SVM (RBF)
+  done: Random forest
+  done: Extra trees
+  done: Gradient boosting
+  done: Hist. gradient boosting
+  done: XGBoost
+
+Majority-class accuracy: 0.537; reference Brier (prevalence 0.463): 0.249
+                  model  accuracy_mean  accuracy_std  balanced_accuracy_mean  balanced_accuracy_std  AUC_mean  AUC_std  sensitivity_mean  sensitivity_std  F1_mean  F1_std  Brier_mean  Brier_std  calib_intercept  calib_slope
+    Logistic regression          0.648         0.048                   0.627                  0.050     0.749    0.043             0.349            0.110    0.469   0.118       0.229      0.006           -0.002        3.948
+              SVM (RBF)          0.675         0.061                   0.676                  0.055     0.741    0.047             0.684            0.091    0.661   0.045       0.213      0.019           -0.265        0.888
+          Random forest          0.680         0.045                   0.670                  0.045     0.741    0.058             0.541            0.088    0.607   0.066       0.214      0.015           -0.009        1.593
+            Extra trees          0.668         0.056                   0.658                  0.056     0.712    0.054             0.535            0.087    0.597   0.073       0.220      0.014           -0.013        1.291
+      Gradient boosting          0.679         0.042                   0.673                  0.044     0.741    0.051             0.589            0.090    0.626   0.065       0.207      0.019            0.001        0.835
+Hist. gradient boosting          0.662         0.046                   0.658                  0.046     0.733    0.062             0.603            0.062    0.622   0.053       0.212      0.029            0.017        0.719
+                XGBoost          0.679         0.047                   0.674                  0.047     0.744    0.056             0.608            0.076    0.635   0.060       0.210      0.025           -0.002        0.697
+finished in 19.4 min

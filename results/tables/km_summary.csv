@@ -1,0 +1,16 @@
+panel,group,years,cum_incidence,lo95,hi95
+Overall,All,10,0.251,0.206,0.303
+Overall,All,15,0.503,0.436,0.574
+Overall,All,20,0.733,0.666,0.796
+Sex,Female,10,0.246,0.193,0.31
+Sex,Female,15,0.501,0.416,0.593
+Sex,Female,20,0.734,0.643,0.818
+Sex,Male,10,0.262,0.187,0.361
+Sex,Male,15,0.509,0.405,0.622
+Sex,Male,20,0.733,0.631,0.825
+Hypertension at first record,No,10,0.262,0.21,0.325
+Hypertension at first record,No,15,0.543,0.466,0.623
+Hypertension at first record,No,20,0.752,0.68,0.819
+Hypertension at first record,Yes,10,0.22,0.145,0.325
+Hypertension at first record,Yes,15,0.367,0.253,0.512
+Hypertension at first record,Yes,20,0.678,0.511,0.835

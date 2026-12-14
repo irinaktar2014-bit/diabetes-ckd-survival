@@ -1,0 +1,13 @@
+Rows: 4000; patients: 400; records per patient: [10]
+Age not increasing by 1 year: [66, 275, 334, 356]
+Diabetes duration not increasing by 1 year: []
+Patients whose CKD reverts to 0: 0
+Supplied BMI = average weight / height^2 (max abs diff 0.005)
+Patient pairs sharing identical yearly rows: [(118, 120)]
+  118 vs 120 differ in 4 of 250 values: ['diet@y4', 'diet@y5', 'diet@y7', 'insulin@y4']
+Patients in whom each variable changes over the 10 years: job=1, diet=107, oral_med=91, insulin=136, htn=44, heart_dis=20, weight_kg=398, sex=0, fam_hist=0, height_cm=0, calories=0, sleep_ok=2, water_ok=1, smoke=3, zarda_betel=5, walk=5, urinate_ok=7, uti=15, painkiller=13
+CKD patients: 185; non-CKD: 215
+CKD first recorded in final record: 127 of 185
+Delayed entry (first record after diabetes year 1): 183 patients
+Pre-onset weight slope (kg/year): count    398.00; mean       0.17; std        0.45; min       -1.50; 25%       -0.06; 50%        0.11; 75%        0.32; max        2.54
+Patients flagged for sensitivity exclusion: [66, 120, 275, 334, 356]

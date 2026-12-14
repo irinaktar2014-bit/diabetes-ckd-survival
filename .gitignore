@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+~$*.docx
+.ipynb_checkpoints/
+
+# unpublished manuscript drafts (kept local)
+*.docx
+drafts/

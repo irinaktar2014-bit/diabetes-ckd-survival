@@ -1,0 +1,22 @@
+                      rho       p
+covariate                        
+b_male             -0.281  0.0001
+b_job_intermediate -0.468  0.0000
+b_job_heavy         0.613  0.0000
+b_fam_hist         -0.104  0.1604
+b_age              -0.216  0.0032
+b_bmi              -0.044  0.5553
+b_diet             -0.168  0.0221
+b_oral_med          0.188  0.0104
+b_insulin          -0.285  0.0001
+b_htn               0.073  0.3232
+b_heart_dis        -0.252  0.0005
+b_sleep_ok          0.124  0.0921
+b_water_ok          0.281  0.0001
+b_smoke             0.419  0.0000
+b_zarda_betel      -0.408  0.0000
+b_walk             -0.406  0.0000
+b_urinate_ok       -0.107  0.1483
+b_uti              -0.098  0.1852
+b_painkiller        0.173  0.0183
+b_calories         -0.092  0.2125

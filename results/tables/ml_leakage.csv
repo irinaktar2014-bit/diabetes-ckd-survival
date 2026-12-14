@@ -1,0 +1,4 @@
+scenario,description,AUC_mean,AUC_sd,acc_mean,acc_sd,bacc_mean,bacc_sd,n_evaluations
+A1,Random 80/20 split of records,0.934,0.013,0.95,0.006,0.757,0.028,10
+A2,Patient-grouped 5-fold CV,0.711,0.04,0.901,0.005,0.504,0.005,50
+A3,"Patient-grouped 5-fold CV, averaged columns removed",0.67,0.041,0.9,0.005,0.503,0.005,50

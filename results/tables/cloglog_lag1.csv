@@ -1,0 +1,22 @@
+variable,HR,CI_low,CI_high,p
+Insulin (previous record),2.219,1.56,3.158,0.0
+"Weight change since first record, per kg (previous record)",1.11,1.066,1.157,0.0
+Male sex,1.091,0.792,1.503,0.5931
+Intermediate work,0.846,0.618,1.159,0.2974
+Heavy work,0.915,0.553,1.513,0.7291
+Family history,0.882,0.687,1.133,0.3271
+Age at first record (per SD),0.929,0.798,1.081,0.338
+BMI at first record (per SD),1.267,1.115,1.44,0.0003
+Follows suggested diet,0.801,0.596,1.078,0.1432
+Oral medication at first record,1.192,0.89,1.595,0.2387
+Hypertension at first record,0.658,0.468,0.925,0.0159
+Heart disease at first record,0.949,0.709,1.27,0.7223
+Sufficient sleep,0.808,0.622,1.049,0.1088
+Sufficient water intake,0.944,0.603,1.479,0.8025
+Smoking at first record,1.423,0.98,2.066,0.0635
+Zarda or betel leaf,1.03,0.764,1.389,0.8449
+Walks regularly,1.223,0.912,1.639,0.1779
+Urinates normally,0.783,0.566,1.084,0.1403
+Urinary tract infection,1.177,0.855,1.62,0.3176
+Painkiller use at first record,1.335,1.013,1.76,0.0399
+Calorie intake (per SD),1.078,0.945,1.229,0.2615
