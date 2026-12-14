@@ -1,0 +1,20 @@
+group,Variable,All,CKD,No CKD,No→Yes / Yes→No
+Demographic and anthropometric,Sex,0 (0.0),0 (0.0),0 (0.0),—
+Demographic and anthropometric,Type of work,1 (0.2),1 (0.5),0 (0.0),—
+Demographic and anthropometric,Family history of diabetes,0 (0.0),0 (0.0),0 (0.0),—
+Demographic and anthropometric,Height,0 (0.0),0 (0.0),0 (0.0),—
+Demographic and anthropometric,Weight,398 (99.5),183 (98.9),215 (100.0),—
+Treatment,Follows suggested diet,107 (26.8),35 (18.9),72 (33.5),22 / 64
+Treatment,Oral diabetes medication,91 (22.8),34 (18.4),57 (26.5),34 / 51
+Treatment,Insulin,136 (34.0),58 (31.4),78 (36.3),115 / 10
+Comorbidity,Hypertension,44 (11.0),21 (11.4),23 (10.7),23 / 1
+Comorbidity,Heart disease,20 (5.0),15 (8.1),5 (2.3),20 / 0
+Lifestyle,Sufficient sleep,2 (0.5),0 (0.0),2 (0.9),1 / 1
+Lifestyle,Sufficient water intake,1 (0.2),1 (0.5),0 (0.0),1 / 0
+Lifestyle,Smoking,3 (0.8),1 (0.5),2 (0.9),1 / 2
+Lifestyle,Zarda or betel leaf,5 (1.2),0 (0.0),5 (2.3),5 / 0
+Lifestyle,Walks regularly,5 (1.2),1 (0.5),4 (1.9),1 / 4
+Lifestyle,Calorie intake,0 (0.0),0 (0.0),0 (0.0),—
+Urinary and medication,Urinates normally,7 (1.8),4 (2.2),3 (1.4),0 / 5
+Urinary and medication,Urinary tract infection,15 (3.8),6 (3.2),9 (4.2),7 / 3
+Urinary and medication,Regular painkiller use,13 (3.2),6 (3.2),7 (3.3),7 / 5
