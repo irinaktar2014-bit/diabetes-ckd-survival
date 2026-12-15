@@ -32,7 +32,7 @@ NEW_REFS = {
     "Klein": "Klein JP, Moeschberger ML. Survival Analysis: Techniques for Censored and "
              "Truncated Data. 2nd ed. New York: Springer; 2003.",
 }
-AFFIL = "[Department, Institution, City, Country]"
+AFFIL = "Independent researcher"
 EMAIL = "[email address]"
 ORCID = "[ORCID iD]"
 
@@ -113,6 +113,7 @@ methods = accepted(DR / "Methods_BMJ_Open_v2_tracked.docx")
 methods_refs = [p.text for p in methods.paragraphs if re.match(r"\d+\.\t", p.text)]
 cut_from(methods, "References")
 replace_text(methods, "[repository URL]", REPO)
+replace_text(methods, " [confirm with your institution]", "")
 
 results = Document(DR / "Results_BMJ_Open.docx")
 
@@ -170,11 +171,9 @@ t = master.add_paragraph()
 r = t.add_run(title)
 r.bold, r.font.size = True, Pt(16)
 p = master.add_paragraph()
-p.add_run(AUTHOR)
-p.add_run("1").font.superscript = True
+p.add_run(AUTHOR).bold = True
 p = master.add_paragraph()
-p.add_run("1").font.superscript = True
-p.add_run(f" {AFFIL}")
+p.add_run(AFFIL)
 master.add_paragraph()
 for label, val in [("Correspondence to", f"{AUTHOR}; {EMAIL}"), ("ORCID", ORCID),
                    ("Word count", f"{words:,} (main text, excluding title page, abstract, "
