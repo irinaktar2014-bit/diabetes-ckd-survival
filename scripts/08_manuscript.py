@@ -23,6 +23,14 @@ OUT = DR / "Manuscript_BMJ_Open.docx"
 REPO = "https://github.com/irinaktar2014-bit/diabetes-ckd-survival"
 
 AUTHOR = "Irin Aktar"
+NEW_REFS = {
+    "Bash": "Bash LD, Selvin E, Steffes M, Coresh J, Astor BC. Poor glycemic control in "
+            "diabetes and the risk of incident chronic kidney disease even in the absence of "
+            "albuminuria and retinopathy: Atherosclerosis Risk in Communities (ARIC) Study. "
+            "Arch Intern Med. 2008;168(22):2440–2447. doi:10.1001/archinte.168.22.2440",
+    "Klein": "Klein JP, Moeschberger ML. Survival Analysis: Techniques for Censored and "
+             "Truncated Data. 2nd ed. New York: Springer; 2003.",
+}
 AFFIL = "[Department, Institution, City, Country]"
 EMAIL = "[email address]"
 ORCID = "[ORCID iD]"
@@ -96,7 +104,7 @@ def page_break(doc) -> None:
 
 
 # ---------------------------------------------------------------- parts
-intro = Document(ROOT / "Introduction_BMJ_Open_v2.docx")
+intro = accepted(DR / "Introduction_BMJ_Open_v3_tracked.docx")
 intro_refs = [p.text for p in intro.paragraphs if re.match(r"\d+\.\t", p.text)]
 cut_from(intro, "References")
 
@@ -119,13 +127,32 @@ cut_from(disc, "References")
 
 words = sum(main_text_words(d) for d in (intro, methods, results, disc))
 
-# references 1-15 in order of first citation (already sequential across sections)
-refs = {}
+# references: old numbers from the section drafts plus new keyed references,
+# renumbered in order of first citation across the manuscript
+OLD = {}
 for r in intro_refs + methods_refs + disc_refs:
-    num = int(r.split(".")[0])
-    refs.setdefault(num, r)
-ref_list = [refs[k] for k in sorted(refs)]
-assert sorted(refs) == list(range(1, len(refs) + 1)), sorted(refs)
+    num, _, txt = r.partition(".\t")
+    OLD.setdefault(num, txt)
+OLD.update(NEW_REFS)
+order = []
+cite_runs = []
+for part in (intro, methods, disc):
+    for p in part.paragraphs:
+        for r in p.runs:
+            if r.font.superscript and re.fullmatch(r"[\w]+(,[\w]+)*", r.text.strip()):
+                keys = r.text.strip().split(",")
+                if all(k in OLD for k in keys):
+                    cite_runs.append((r, keys))
+                    for k in keys:
+                        if k not in order:
+                            order.append(k)
+newnum = {k: i + 1 for i, k in enumerate(order)}
+for r, keys in cite_runs:
+    r.text = ",".join(str(newnum[k]) for k in keys)
+unused = [k for k in OLD if k not in newnum]
+if unused:
+    print("WARNING: references never cited:", unused)
+ref_list = [f"{newnum[k]}.\t{OLD[k]}" for k in order]
 
 # ---------------------------------------------------------------- title page
 master = Document()

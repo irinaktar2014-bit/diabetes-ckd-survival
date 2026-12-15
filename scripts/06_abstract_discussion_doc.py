@@ -54,7 +54,7 @@ def para(text: str = "", label: str = "") -> None:
     if label:
         p.add_run(label + " ").bold = True
     import re
-    for k, part in enumerate(re.split(r"\[\^([0-9,–-]+)\]", text)):
+    for k, part in enumerate(re.split(r"\[\^([\w,–-]+)\]", text)):
         r = p.add_run(part)
         r.font.superscript = bool(k % 2)
 
@@ -139,7 +139,7 @@ para("The association with BMI agrees with longitudinal evidence that obesity an
      "could also reflect symptoms of early kidney disease or its complications.")
 para("Insulin use should not be read as a cause of kidney damage. In type 2 diabetes, insulin "
      "is usually started when glycaemic control deteriorates on oral therapy, and longer or "
-     "poorer glycaemic control is an established risk factor for CKD [CITATION NEEDED]. "
+     "poorer glycaemic control is an established risk factor for CKD.[^Bash] "
      "Without HbA1c, we cannot separate the effect of insulin from that of the hyperglycaemia "
      "that prompted it, so the association most plausibly marks worsening metabolic status "
      "(confounding by indication). Insulin initiation may nonetheless be a practical trigger "
@@ -151,9 +151,9 @@ para("Hypertension at first record was associated with later rather than earlier
      "monitoring of patients known to be hypertensive, and the outcome-dependent placement of "
      "observation windows. The dataset records neither antihypertensive drugs nor blood "
      "pressure, so we do not interpret this finding as protective.")
-para(f"Earlier analyses of this dataset applied machine-learning classifiers to individual "
-     f"annual records and reported high accuracy [CITATION NEEDED: Cahyono et al. and other "
-     f"studies]. Our results suggest that such estimates are likely to be inflated: when "
+para(f"The data article proposes this dataset for developing machine-learning models of "
+     f"CKD risk.[^10] Our results show that evaluating such models on individual annual "
+     f"records gives inflated estimates: when "
      f"records from the same patient appear in both training and test sets, the model can "
      f"recognise patients from characteristics that do not change, and three supplied "
      f"variables summarise all ten years and so contain information from after the record "
