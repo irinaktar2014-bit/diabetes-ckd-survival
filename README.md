@@ -3,6 +3,8 @@
 Analysis code and a research demo app for a study of the BIRDEM longitudinal
 diabetes–CKD dataset (400 patients, 10 annual records each), Dhaka, Bangladesh.
 
+**Live demo:** https://diabetes-ckd-survival-dmz4umtexygdubbeef4asy.streamlit.app/
+
 > **The demo app is for research illustration only and is not for clinical use.**
 
 ## Data

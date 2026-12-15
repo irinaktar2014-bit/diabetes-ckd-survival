@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DR = ROOT / "drafts"
 OUT = DR / "Manuscript_BMJ_Open.docx"
 REPO = "https://github.com/irinaktar2014-bit/diabetes-ckd-survival"
+APP = "https://diabetes-ckd-survival-dmz4umtexygdubbeef4asy.streamlit.app/"
 
 AUTHOR = "Irin Aktar"
 NEW_REFS = {
@@ -210,7 +211,8 @@ for head, txt in [
     ("Patient consent for publication", "Not applicable."),
     ("Data availability statement", "Data are available in a public, open access "
      "repository. The dataset is available from Mendeley Data (doi:10.17632/hjkzgbxgv5.2) "
-     f"under a CC BY 4.0 licence. All analysis code is available at {REPO}."),
+     f"under a CC BY 4.0 licence. All analysis code is available at {REPO}. An interactive "
+     f"research demonstration (not for clinical use) is available at {APP}."),
 ]:
     p = doc.add_paragraph()
     p.add_run(f"{head}. ").bold = True
