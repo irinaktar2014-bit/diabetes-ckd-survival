@@ -64,10 +64,8 @@ def bullet(text: str) -> None:
 
 
 # ---------------------------------------------------------------- title
-doc.add_heading("Title (suggested)", level=1)
-para("Time to chronic kidney disease after diagnosis of diabetes, and its association with "
-     "insulin use and weight gain: survival analysis of a 10-year longitudinal dataset from "
-     "Bangladesh")
+doc.add_heading("Title", level=1)
+para("Time to chronic kidney disease in people with diabetes and the impact of data leakage on prediction models: a 10-year longitudinal study from Bangladesh")
 
 # ---------------------------------------------------------------- abstract
 doc.add_heading("Abstract", level=1)
