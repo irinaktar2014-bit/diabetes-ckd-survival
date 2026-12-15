@@ -53,7 +53,10 @@ def para(text: str = "", label: str = "") -> None:
     p = doc.add_paragraph()
     if label:
         p.add_run(label + " ").bold = True
-    p.add_run(text)
+    import re
+    for k, part in enumerate(re.split(r"\[\^([0-9,–-]+)\]", text)):
+        r = p.add_run(part)
+        r.font.superscript = bool(k % 2)
 
 
 def bullet(text: str) -> None:
@@ -127,11 +130,11 @@ para(f"In this 10-year longitudinal dataset of 400 patients with diabetes in Ban
 
 doc.add_heading("Comparison with other studies", level=2)
 para("The association with BMI agrees with longitudinal evidence that obesity and weight gain "
-     "are associated with incident CKD in type 2 diabetes7 and with a higher risk of renal "
-     "events at higher BMI in a large trial cohort.8 Our time-varying estimate for weight "
+     "are associated with incident CKD in type 2 diabetes[^7] and with a higher risk of renal "
+     "events at higher BMI in a large trial cohort.[^8] Our time-varying estimate for weight "
      "gain extends this by showing that weight change recorded in one year was associated "
      "with CKD recorded in later years. The association with regular painkiller use is "
-     "consistent with population-based evidence linking NSAIDs to reduced kidney function,9 "
+     "consistent with population-based evidence linking NSAIDs to reduced kidney function,[^9] "
      "although the dataset does not record which painkillers were used, and painkiller use "
      "could also reflect symptoms of early kidney disease or its complications.")
 para("Insulin use should not be read as a cause of kidney damage. In type 2 diabetes, insulin "
@@ -143,8 +146,8 @@ para("Insulin use should not be read as a cause of kidney damage. In type 2 diab
      "for closer kidney monitoring where laboratory testing is limited.")
 para("Hypertension at first record was associated with later rather than earlier CKD, which "
      "conflicts with the established role of hypertension in diabetic kidney disease, "
-     "including in Bangladesh.3 Likely explanations are treatment of diagnosed hypertension "
-     "with renin–angiotensin system blockers, which slow kidney disease in diabetes,6 closer "
+     "including in Bangladesh.[^3] Likely explanations are treatment of diagnosed hypertension "
+     "with renin–angiotensin system blockers, which slow kidney disease in diabetes,[^6] closer "
      "monitoring of patients known to be hypertensive, and the outcome-dependent placement of "
      "observation windows. The dataset records neither antihypertensive drugs nor blood "
      "pressure, so we do not interpret this finding as protective.")
@@ -155,14 +158,14 @@ para(f"Earlier analyses of this dataset applied machine-learning classifiers to 
      f"recognise patients from characteristics that do not change, and three supplied "
      f"variables summarise all ten years and so contain information from after the record "
      f"being classified. This form of leakage is a recognised source of over-optimistic "
-     f"results in machine-learning research.13 Accuracy was also uninformative here, because "
+     f"results in machine-learning research.[^13] Accuracy was also uninformative here, because "
      f"about 90% of records carry no CKD label. The lack of benefit of machine learning over "
      f"logistic regression for tabular clinical data is in line with a systematic review of "
-     f"clinical prediction models.14 Calibration was poor for several models, including "
+     f"clinical prediction models.[^14] Calibration was poor for several models, including "
      f"logistic regression, for which tuning on AUC alone selected heavy penalisation that "
      f"compressed predictions towards the prevalence (calibration slope "
      f"{lr.calib_slope:.1f}). Models intended to give individual risks should therefore be "
-     f"tuned and reported with calibration as well as discrimination.15")
+     f"tuned and reported with calibration as well as discrimination.[^15]")
 
 doc.add_heading("Strengths and limitations", level=2)
 para("This study uses the longitudinal structure of the dataset rather than treating it as "
