@@ -19,7 +19,8 @@ from docxcompose.composer import Composer
 
 ROOT = Path(__file__).resolve().parents[1]
 DR = ROOT / "drafts"
-OUT = DR / "Manuscript_BMJ_Open.docx"
+import sys
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else DR / "Manuscript_BMJ_Open.docx"
 REPO = "https://github.com/irinaktar2014-bit/diabetes-ckd-survival"
 APP = "https://diabetes-ckd-survival-dmz4umtexygdubbeef4asy.streamlit.app/"
 
@@ -116,7 +117,13 @@ methods = accepted(DR / "Methods_BMJ_Open_v2_tracked.docx")
 methods_refs = [p.text for p in methods.paragraphs if re.match(r"\d+\.\t", p.text)]
 cut_from(methods, "References")
 replace_text(methods, "[repository URL]", REPO)
-replace_text(methods, " [confirm with your institution]", "")
+for p in methods.paragraphs:                      # drop the highlighted ethics placeholder
+    rs = p.runs
+    for k, r in enumerate(rs):
+        if r.text.strip() == "[confirm with your institution]":
+            r.text = ""
+            if k > 0:
+                rs[k - 1].text = rs[k - 1].text.rstrip()
 
 results = Document(DR / "Results_BMJ_Open.docx")
 
