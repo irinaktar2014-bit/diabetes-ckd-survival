@@ -33,8 +33,11 @@ NEW_REFS = {
              "Truncated Data. 2nd ed. New York: Springer; 2003.",
 }
 AFFIL = "Independent researcher"
-EMAIL = "[email address]"
-ORCID = "[ORCID iD]"
+# personal contact details live in drafts/author_details.json (gitignored, never pushed)
+_det = DR / "author_details.json"
+_d = __import__("json").loads(_det.read_text(encoding="utf-8")) if _det.exists() else {}
+EMAIL = _d.get("email", "[email address]")
+ORCID = _d.get("orcid", "[ORCID iD]")
 
 
 # ---------------------------------------------------------------- helpers
