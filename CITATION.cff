@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Time to chronic kidney disease in people with diabetes and the impact of data leakage on prediction models: analysis code"
+authors:
+  - family-names: Aktar
+    given-names: Irin
+license: MIT
+repository-code: "https://github.com/irinaktar2014-bit/diabetes-ckd-survival"
+url: "https://diabetes-ckd-survival-dmz4umtexygdubbeef4asy.streamlit.app/"
+date-released: 2026-12-21
+keywords: [chronic kidney disease, diabetes, survival analysis, data leakage, machine learning, Bangladesh]

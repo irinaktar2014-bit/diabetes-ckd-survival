@@ -1,4 +1,4 @@
-# Chronic kidney disease after diabetes diagnosis: survival analysis and leakage-aware prediction
+# Time to CKD in people with diabetes, and the impact of data leakage on prediction models
 
 Analysis code and a research demo app for a study of the BIRDEM longitudinal
 diabetes–CKD dataset (400 patients, 10 annual records each), Dhaka, Bangladesh.
@@ -6,6 +6,12 @@ diabetes–CKD dataset (400 patients, 10 annual records each), Dhaka, Bangladesh
 **Live demo:** https://diabetes-ckd-survival-dmz4umtexygdubbeef4asy.streamlit.app/
 
 > **The demo app is for research illustration only and is not for clinical use.**
+
+## Key findings
+
+- About 25% of patients had CKD recorded by 10 years of diabetes and 73% by 20 years (case-enriched sample; not population risk).
+- Insulin use in the previous year (HR 2.20, 95% CI 1.53–3.14) and weight gain (HR 1.11 per kg) were followed by a higher hazard of CKD.
+- Splitting yearly records at random inflated a random forest's AUC from 0.71 to 0.93 (data leakage); evaluated correctly, seven models reached AUC 0.71–0.75 and none beat logistic regression.
 
 ## Data
 
@@ -58,6 +64,10 @@ the outcome, so absolute risks do not generalise. CKD status lacks eGFR, albumin
 staging; HbA1c, blood pressure and medication details are unavailable; no external
 validation was performed.
 
+## Author
+
+Irin Aktar, independent researcher. A preprint link will be added here once posted.
+
 ## Licence
 
-Code: MIT. Data: CC BY 4.0 (original authors).
+Code: MIT (see `LICENSE`). Data: CC BY 4.0 (original authors). Citation details in `CITATION.cff`.
