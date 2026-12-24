@@ -1,0 +1,7 @@
+model,diff,lo,hi,p
+SVM (RBF),-0.004,-0.024,0.016,0.657
+Random forest,-0.003,-0.053,0.046,0.895
+Extra trees,-0.024,-0.064,0.016,0.225
+Gradient boosting,0.004,-0.032,0.04,0.817
+Hist. gradient boosting,-0.001,-0.048,0.046,0.975
+XGBoost,0.006,-0.032,0.045,0.735

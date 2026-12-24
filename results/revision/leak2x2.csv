@@ -1,0 +1,5 @@
+split,vars,mean,std
+Random records,All variables,0.926,0.014
+Random records,Summary variables removed,0.906,0.017
+Whole patients,All variables,0.711,0.04
+Whole patients,Summary variables removed,0.67,0.041

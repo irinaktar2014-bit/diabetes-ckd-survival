@@ -1,0 +1,6 @@
+rule,flagged_pct,flagged_n,cases_caught_pct,cases_caught_n,ppv_pct,lead_median,lead_iqr
+Any insulin use (including at first record),71.25,285,78.91891891891892,146,51.228070175438596,8.0,"(4.0, 9.0)"
+New insulin start (not on insulin at first record),28.000000000000004,112,24.324324324324323,45,40.17857142857143,3.0,"(1.0, 4.0)"
+Weight gain of 3 kg or more since first record,52.5,210,64.32432432432432,119,56.666666666666664,5.0,"(3.0, 6.0)"
+Weight gain of 5 kg or more since first record,20.0,80,28.64864864864865,53,66.25,3.0,"(2.0, 5.0)"
+New insulin start OR weight gain of 3 kg or more,63.24999999999999,253,69.72972972972973,129,50.98814229249012,5.0,"(3.0, 6.0)"

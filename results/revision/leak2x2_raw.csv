@@ -1,0 +1,201 @@
+split,vars,repeat,AUC
+Random records,All variables,0,0.890230101848359
+Random records,Summary variables removed,0,0.8564153688635016
+Random records,All variables,0,0.9171830935316413
+Random records,Summary variables removed,0,0.8888110506367767
+Random records,All variables,0,0.9375078586696843
+Random records,Summary variables removed,0,0.9224102315388623
+Random records,All variables,0,0.9553537748558496
+Random records,Summary variables removed,0,0.9348942896660739
+Random records,All variables,0,0.9306058668939555
+Random records,Summary variables removed,0,0.9084185666595639
+Whole patients,All variables,0,0.6712920551094824
+Whole patients,Summary variables removed,0,0.6595265039248441
+Whole patients,All variables,0,0.7132080536912753
+Whole patients,Summary variables removed,0,0.6451364653243847
+Whole patients,All variables,0,0.7436923076923077
+Whole patients,Summary variables removed,0,0.6989557109557109
+Whole patients,All variables,0,0.7297269216782976
+Whole patients,Summary variables removed,0,0.6737172938059534
+Whole patients,All variables,0,0.7228839285714286
+Whole patients,Summary variables removed,0,0.6844375
+Random records,All variables,1,0.9356487219557759
+Random records,Summary variables removed,1,0.9200032332812416
+Random records,All variables,1,0.9243861256309388
+Random records,Summary variables removed,1,0.9086867489357116
+Random records,All variables,1,0.9331159849832049
+Random records,Summary variables removed,1,0.907743708573584
+Random records,All variables,1,0.9168597654074833
+Random records,Summary variables removed,1,0.8904276912575668
+Random records,All variables,1,0.9285105476241211
+Random records,Summary variables removed,1,0.9088624902336814
+Whole patients,All variables,1,0.6272933162450184
+Whole patients,Summary variables removed,1,0.5826910584806615
+Whole patients,All variables,1,0.7685351473922902
+Whole patients,Summary variables removed,1,0.7255873015873016
+Whole patients,All variables,1,0.7394327174496528
+Whole patients,Summary variables removed,1,0.7204540338360838
+Whole patients,All variables,1,0.7907913427033493
+Whole patients,Summary variables removed,1,0.7251700807416268
+Whole patients,All variables,1,0.6637477322124625
+Whole patients,Summary variables removed,1,0.6189667870165796
+Random records,All variables,2,0.9380647015501787
+Random records,Summary variables removed,2,0.9245837150401467
+Random records,All variables,2,0.9196170357996084
+Random records,Summary variables removed,2,0.8965260189326578
+Random records,All variables,2,0.9293168795243484
+Random records,Summary variables removed,2,0.9108243070898673
+Random records,All variables,2,0.9320831312532558
+Random records,Summary variables removed,2,0.9110668031829857
+Random records,All variables,2,0.890901342424888
+Random records,Summary variables removed,2,0.8728336529583066
+Whole patients,All variables,2,0.7500996304615607
+Whole patients,Summary variables removed,2,0.7027570465908267
+Whole patients,All variables,2,0.7216478696741853
+Whole patients,Summary variables removed,2,0.6574524546660769
+Whole patients,All variables,2,0.6985638792815885
+Whole patients,Summary variables removed,2,0.6449902561491598
+Whole patients,All variables,2,0.6808751552341296
+Whole patients,Summary variables removed,2,0.6678354883483089
+Whole patients,All variables,2,0.7204020848845868
+Whole patients,Summary variables removed,2,0.6354828655041646
+Random records,All variables,3,0.9369420344524078
+Random records,Summary variables removed,3,0.9214222844928239
+Random records,All variables,3,0.9173986456144133
+Random records,Summary variables removed,3,0.9007382658834941
+Random records,All variables,3,0.9296851143324172
+Random records,Summary variables removed,3,0.9029566560686892
+Random records,All variables,3,0.923910114781484
+Random records,Summary variables removed,3,0.9128810332129834
+Random records,All variables,3,0.9355600539811065
+Random records,Summary variables removed,3,0.9183802116627602
+Whole patients,All variables,3,0.7254149659863947
+Whole patients,Summary variables removed,3,0.6755374149659864
+Whole patients,All variables,3,0.7057505668934241
+Whole patients,Summary variables removed,3,0.6860680272108843
+Whole patients,All variables,3,0.7644475179425837
+Whole patients,Summary variables removed,3,0.7500186901913876
+Whole patients,All variables,3,0.6533802816901408
+Whole patients,Summary variables removed,3,0.624674295774648
+Whole patients,All variables,3,0.6730821917808218
+Whole patients,Summary variables removed,3,0.6221575342465754
+Random records,All variables,4,0.9272062653805391
+Random records,Summary variables removed,4,0.901106500691563
+Random records,All variables,4,0.9244939016723249
+Random records,Summary variables removed,4,0.9003251243915145
+Random records,All variables,4,0.939753192865226
+Random records,Summary variables removed,4,0.9262722063551939
+Random records,All variables,4,0.923101794471089
+Random records,Summary variables removed,4,0.8947656769233533
+Random records,All variables,4,0.9257937353505221
+Random records,Summary variables removed,4,0.9163381632218197
+Whole patients,All variables,4,0.6205057471264368
+Whole patients,Summary variables removed,4,0.6067310344827587
+Whole patients,All variables,4,0.7514206896551724
+Whole patients,Summary variables removed,4,0.6589241379310344
+Whole patients,All variables,4,0.738779397888515
+Whole patients,Summary variables removed,4,0.6824671972084246
+Whole patients,All variables,4,0.7133161692587923
+Whole patients,Summary variables removed,4,0.6651691887347625
+Whole patients,All variables,4,0.713864358573711
+Whole patients,Summary variables removed,4,0.679251742481434
+Random records,All variables,5,0.9428966607389844
+Random records,Summary variables removed,5,0.926820067898906
+Random records,All variables,5,0.9178566937903038
+Random records,Summary variables removed,5,0.9063156760252195
+Random records,All variables,5,0.9337806039050853
+Random records,Summary variables removed,5,0.9100339494530366
+Random records,All variables,5,0.9059294785435864
+Random records,Summary variables removed,5,0.8957895493165202
+Random records,All variables,5,0.9142517224234675
+Random records,Summary variables removed,5,0.894399460188934
+Whole patients,All variables,5,0.7120719178082191
+Whole patients,Summary variables removed,5,0.6620633561643836
+Whole patients,All variables,5,0.729840969595068
+Whole patients,Summary variables removed,5,0.6811072579515203
+Whole patients,All variables,5,0.7787293064876958
+Whole patients,Summary variables removed,5,0.7584787472035794
+Whole patients,All variables,5,0.7371972188995215
+Whole patients,Summary variables removed,5,0.7109094647129186
+Whole patients,All variables,5,0.6280042858990228
+Whole patients,Summary variables removed,5,0.5625611941401415
+Random records,All variables,6,0.9308975947980097
+Random records,Summary variables removed,6,0.9043757072802716
+Random records,All variables,6,0.9382533096226042
+Random records,Summary variables removed,6,0.9334842197912738
+Random records,All variables,6,0.9200032332812417
+Random records,Summary variables removed,6,0.8971906378545382
+Random records,All variables,6,0.9134827827773886
+Random records,Summary variables removed,6,0.8939663379497403
+Random records,All variables,6,0.9387385467717878
+Random records,Summary variables removed,6,0.9101143547126928
+Whole patients,All variables,6,0.7775841746527956
+Whole patients,Summary variables removed,6,0.7302994584806709
+Whole patients,All variables,6,0.6466378251348609
+Whole patients,Summary variables removed,6,0.6490501878260251
+Whole patients,All variables,6,0.7266848072562357
+Whole patients,Summary variables removed,6,0.6963809523809523
+Whole patients,All variables,6,0.7143933025080567
+Whole patients,Summary variables removed,6,0.6650378310214375
+Whole patients,All variables,6,0.6476067146282973
+Whole patients,Summary variables removed,6,0.569621103117506
+Random records,All variables,7,0.9383431229904259
+Random records,Summary variables removed,7,0.9102045948518978
+Random records,All variables,7,0.90213037308473
+Random records,Summary variables removed,7,0.8767221713279805
+Random records,All variables,7,0.9153598821648613
+Random records,Summary variables removed,7,0.8875626448240557
+Random records,All variables,7,0.9270984893391533
+Random records,Summary variables removed,7,0.909944136085215
+Random records,All variables,7,0.9366343490304709
+Random records,Summary variables removed,7,0.9134704169330209
+Whole patients,All variables,7,0.7200398129885309
+Whole patients,Summary variables removed,7,0.6666210095697276
+Whole patients,All variables,7,0.7020136054421768
+Whole patients,Summary variables removed,7,0.6885351473922903
+Whole patients,All variables,7,0.7375143410296859
+Whole patients,Summary variables removed,7,0.6853846981213251
+Whole patients,All variables,7,0.7066269545793001
+Whole patients,Summary variables removed,7,0.6562970787372941
+Whole patients,All variables,7,0.6791990780754825
+Whole patients,Summary variables removed,7,0.6946845289541919
+Random records,All variables,8,0.9309335201451384
+Random records,Summary variables removed,8,0.9186919581110452
+Random records,All variables,8,0.9079143539724452
+Random records,Summary variables removed,8,0.8959781573889457
+Random records,All variables,8,0.9308975947980098
+Random records,Summary variables removed,8,0.9087406369564045
+Random records,All variables,8,0.9078694472885344
+Random records,Summary variables removed,8,0.9034865549388371
+Random records,All variables,8,0.9363679948860005
+Random records,Summary variables removed,8,0.9154769514880319
+Whole patients,All variables,8,0.6695348676480752
+Whole patients,Summary variables removed,8,0.6520837652913125
+Whole patients,All variables,8,0.7475261723791767
+Whole patients,Summary variables removed,8,0.676878674888857
+Whole patients,All variables,8,0.7316078031365548
+Whole patients,Summary variables removed,8,0.6963170069761936
+Whole patients,All variables,8,0.7153455120260099
+Whole patients,Summary variables removed,8,0.6796806236640263
+Whole patients,All variables,8,0.7050734166118782
+Whole patients,Summary variables removed,8,0.6842720432464022
+Random records,All variables,9,0.9222216234664368
+Random records,Summary variables removed,9,0.9057678144815074
+Random records,All variables,9,0.9400495769790375
+Random records,Summary variables removed,9,0.9159975570763953
+Random records,All variables,9,0.9602126780550017
+Random records,Summary variables removed,9,0.951114583894667
+Random records,All variables,9,0.8931580176393454
+Random records,Summary variables removed,9,0.8646512546927485
+Random records,All variables,9,0.9246395340578166
+Random records,Summary variables removed,9,0.9023900845230485
+Whole patients,All variables,9,0.6954147281186391
+Whole patients,Summary variables removed,9,0.6543508287292817
+Whole patients,All variables,9,0.7383716912018798
+Whole patients,Summary variables removed,9,0.6919880434031377
+Whole patients,All variables,9,0.6714799054373523
+Whole patients,Summary variables removed,9,0.6497115839243498
+Whole patients,All variables,9,0.7430303998863556
+Whole patients,Summary variables removed,9,0.7249893458342211
+Whole patients,All variables,9,0.6886971330255096
+Whole patients,Summary variables removed,9,0.6232992152249863

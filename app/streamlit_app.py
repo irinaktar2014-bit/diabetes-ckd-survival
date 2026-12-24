@@ -14,6 +14,8 @@ APP = Path(__file__).resolve().parent
 ROOT = APP.parent
 TAB = ROOT / "results" / "tables"
 FIG = ROOT / "results" / "figures"
+REV = ROOT / "results" / "revision"
+REVFIG = ROOT / "results" / "revfig"
 
 st.set_page_config(page_title="Diabetes and CKD: research demo", layout="wide")
 
@@ -52,8 +54,9 @@ tab_risk, tab_find, tab_leak, tab_about = st.tabs(
 with tab_risk:
     st.markdown(
         "Enter the characteristics recorded at a patient's **first annual visit**. The model "
-        "estimates the probability that CKD was recorded during the following 10 annual "
-        "records **in the study sample**, where 46% of patients developed CKD.")
+        "shows how this profile compares with the **average patient in the study sample**. "
+        "It does not give a risk for any real patient: the sample was selected so that almost "
+        "half of patients had CKD, and the observation windows were placed around the outcome.")
     with st.form("inputs"):
         c1, c2, c3 = st.columns(3)
         with c1:
@@ -102,9 +105,14 @@ with tab_risk:
     st.divider()
     r1, r2 = st.columns([1, 2])
     with r1:
-        st.metric("Estimated probability (study sample)", f"{100 * prob:.0f}%",
-                  f"{100 * (prob - M['prevalence']):+.0f} points vs sample average "
-                  f"({100 * M['prevalence']:.0f}%)", delta_color="inverse")
+        rel = prob / M["prevalence"]
+        band = ("lower than" if rel < 0.85 else "higher than" if rel > 1.15
+                else "similar to")
+        st.metric("Relative score (average patient in the sample = 1.0)", f"{rel:.1f}×",
+                  f"{band} the sample average", delta_color="off")
+        st.warning("This score compares profiles within one hospital research sample. "
+                   "It is **not** a probability of CKD and must not be read as a risk "
+                   "for any patient.", icon="⚠️")
         st.caption(f"BMI from height and weight: {bmi:.1f} kg/m²")
         cv = M["cv"]
         st.caption(
@@ -131,25 +139,33 @@ with tab_find:
     st.markdown("Survival analysis of 400 patients, each with 10 annual records, using years "
                 "since diabetes diagnosis as the time scale.")
     km = pd.read_csv(TAB / "km_summary.csv")
-    ov = km[km.panel == "Overall"]
-    cols = st.columns(3)
+    ov = km[(km.panel == "Overall") & (km.years.isin([10, 15]))]
+    cols = st.columns(2)
     for c, (_, r) in zip(cols, ov.iterrows()):
         c.metric(f"CKD recorded by {r.years} years of diabetes",
                  f"{100 * r.cum_incidence:.0f}%",
                  f"95% CI {100 * r.lo95:.0f}–{100 * r.hi95:.0f}%", delta_color="off")
     st.caption("Specific to this case-enriched sample; not population risk.")
-    st.image(str(FIG / "fig1_km.png"), caption="Kaplan–Meier curves (figure 1 of the paper)")
+    st.image(str(REVFIG / "fig1_km.png"), caption="Kaplan–Meier curves (figure 1 of the paper)")
 
     st.subheader("Changes during follow-up")
-    tv = pd.read_csv(TAB / "tv_cox_lag1.csv").set_index("variable")
-    rows = {"Started or used insulin (previous year)": "Insulin (previous record)",
-            "Each kg of weight gained since first visit":
-                "Weight change since first record, per kg (previous record)"}
-    st.table(pd.DataFrame(
-        [{"Exposure": k, "Hazard ratio (95% CI)":
-          f"{tv.loc[v, 'HR']:.2f} ({tv.loc[v, 'CI_low']:.2f} to {tv.loc[v, 'CI_high']:.2f})"}
-         for k, v in rows.items()]).set_index("Exposure"))
-    st.image(str(FIG / "fig2_forest.png"), width=520,
+    wc = pd.read_csv(REV / "window_checks.csv")
+    wa = pd.read_csv(REV / "window_alt.csv")
+    def hr(df, model, term):
+        r = df[(df.model == model) & (df.term == term)].iloc[0]
+        return f"{r.HR:.2f} ({r.lo:.2f} to {r.hi:.2f})"
+    st.table(pd.DataFrame([
+        {"Exposure": "Insulin use in the previous year",
+         "Main model": hr(wc, "A. Main model (as in the manuscript)", "ins"),
+         "Check for the record-window design": hr(wa, "final-record indicator", "ins") + " (final-record indicator added)"},
+        {"Exposure": "Weight change, per kg",
+         "Main model": hr(wc, "A. Main model (as in the manuscript)", "wc") + " (since first record)",
+         "Check for the record-window design": hr(wc, "C. Year-on-year weight change", "dwc") + " (year-on-year change)"},
+    ]).set_index("Exposure"))
+    st.caption("Hazard ratios from time-varying Cox models. Both associations shrink once the "
+               "outcome-dependent record windows are allowed for, so they are tentative; reverse "
+               "causation is likely for insulin.")
+    st.image(str(REVFIG / "fig2_forest.png"), width=520,
              caption="Factors at the first visit (multivariable Cox model, figure 2)")
 
 # ------------------------------------------------------------------ leakage
@@ -160,18 +176,18 @@ with tab_leak:
         "has already seen, and some columns (average age, average weight, BMI) are averages "
         "over all 10 years, so they contain future information. The result looks far better "
         "than it really is.")
-    lk = pd.read_csv(TAB / "ml_leakage.csv")
-    c = st.columns(3)
+    lk = pd.read_csv(REV / "leak2x2.csv")
+    c = st.columns(4)
     for col, (_, r) in zip(c, lk.iterrows()):
-        col.metric(r.description, f"AUC {r.AUC_mean:.2f}",
-                   f"accuracy {r.acc_mean:.2f}", delta_color="off")
-    st.image(str(FIG / "fig3_leakage.png"), width=650)
+        col.metric(f"{r.split}, {r.vars.lower()}", f"AUC {r['mean']:.2f}",
+                   f"SD {r['std']:.2f}", delta_color="off")
+    st.image(str(REVFIG / "fig3_leakage.png"), width=650)
     st.markdown(
-        "Accuracy hardly changes because only about 10% of yearly rows are labelled CKD: "
-        "predicting *no CKD* for everyone already gives 90% accuracy. That is why accuracy "
-        "alone is misleading for this dataset.")
+        "Random forest AUC under each combination of splitting (random records or whole "
+        "patients) and variables (all, or the three ten-year summary variables removed). "
+        "Holding out whole patients is what matters most.")
     st.subheader("Seven models, evaluated correctly (one row per patient, nested CV)")
-    ml = pd.read_csv(TAB / "ml_nested_cv.csv")
+    ml = pd.read_csv(REV / "nested_summary.csv")
     st.dataframe(
         ml[["model", "AUC_mean", "balanced_accuracy_mean", "Brier_mean", "calib_slope"]]
         .rename(columns={"model": "Model", "AUC_mean": "AUC",
